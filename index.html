@@ -2,513 +2,109 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kukirin Life Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a12" />
+  <title>iPhone 18 Pro Max — iOS 27 Concept</title>
   <style>
-    :root{
-      --bg:#0a1220; --panel:rgba(15,23,42,0.92); --panel-2:rgba(30,41,59,0.9);
-      --line:rgba(148,163,184,0.22); --text:#e2e8f0; --muted:#a5b4cf;
-      --cyan:#38bdf8; --yellow:#facc15; --green:#4ade80; --red:#f87171;
-    }
-    *{box-sizing:border-box}
-    html,body{
-      margin:0; width:100%; height:100%;
-      background:#020817; color:var(--text);
-      font-family:Arial, Helvetica, sans-serif; overflow:hidden;
-    }
-    body{
-      display:flex; gap:14px; padding:14px;
-    }
-    .sidebar{
-      width:350px; min-width:350px; background:var(--panel);
-      border:1px solid var(--line); border-radius:16px;
-      box-shadow:0 10px 25px rgba(0,0,0,.28);
-      padding:12px; display:flex; flex-direction:column; gap:12px;
-    }
-    .brand{
-      text-align:center; font-size:30px; font-weight:900; color:var(--yellow);
-      text-transform:uppercase; letter-spacing:1px; text-shadow:0 0 14px rgba(250,204,21,0.22);
-    }
-    .status-box{
-      background:var(--panel-2); border:1px solid var(--line); border-radius:12px;
-      padding:10px 12px; line-height:1.7; font-size:14px;
-    }
-    .panel-title{
-      font-size:15px; font-weight:800; color:var(--cyan); letter-spacing:1px;
-      text-transform:uppercase; margin:0 0 8px;
-    }
-    .shop,.garage{
-      background:var(--panel-2); border:1px solid var(--line); border-radius:12px;
-      padding:10px; display:flex; flex-direction:column; gap:8px;
-      max-height:300px; overflow-y:auto;
-    }
-    .vehicle-item{
-      display:flex; justify-content:space-between; gap:8px; align-items:center;
-      border:1px solid var(--line); border-radius:10px; background:rgba(15,23,42,0.8);
-      padding:8px 10px;
-    }
-    .vehicle-name{font-weight:700; font-size:13px}
-    .vehicle-meta{color:var(--muted); font-size:11px; margin-top:3px}
-    .vehicle-price{color:var(--yellow); font-weight:700; font-size:12px; white-space:nowrap}
-    button{
-      background:linear-gradient(180deg, #38bdf8, #2563eb); border:none; color:white;
-      font-weight:700; border-radius:8px; padding:8px 10px; cursor:pointer; min-width:72px; font-size:12px;
-    }
-    button:hover{filter:brightness(1.08)}
-    button.secondary{background:linear-gradient(180deg, #4ade80, #16a34a)}
-    .viewport{
-      position:relative; flex:1; background:#000;
-      border:1px solid var(--line); border-radius:18px; overflow:hidden;
-      box-shadow:0 10px 25px rgba(0,0,0,.32);
-    }
-    canvas{display:block; width:100%; height:100%}
-    .message{
-      position:absolute; top:12px; left:50%; transform:translateX(-50%);
-      background:rgba(15,23,42,0.7); border:1px solid var(--line);
-      border-radius:999px; padding:8px 16px; font-size:12px; font-weight:700; z-index:10;
-    }
-    .hint{
-      position:absolute; left:12px; bottom:12px; background:rgba(2,6,23,0.72);
-      border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:12px; z-index:10;
-    }
-    @media (max-width:1080px){
-      body{flex-direction:column}
-      .sidebar{width:100%; min-width:unset}
-      .viewport{min-height:60vh}
-    }
+    :root{color-scheme:dark;--ink:#f7f7fb;--muted:#a8a8b7;--glass:rgba(255,255,255,.13);--line:rgba(255,255,255,.18);--blue:#77a9ff;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--ink)}
+    body{min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#28324e 0,#111523 42%,#080910 78%);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px}
+    button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .layout{display:flex;align-items:center;gap:46px;max-width:100%;}
+    .intro{width:290px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b9c9ff;font-weight:800}.intro h1{font-size:40px;line-height:1.04;letter-spacing:-.05em;margin:12px 0}.intro h1 span{display:block;color:#a6bcff}.intro p{font-size:14px;line-height:1.65;color:#c0c3d1}.key-help{margin-top:24px;padding-top:18px;border-top:1px solid #ffffff24;color:#c3c6d3;font-size:12px;line-height:1.9}.key-help b{color:#fff}
+    .device{width:402px;height:min(852px,calc(100dvh - 38px));min-height:620px;border:7px solid #292a31;border-radius:58px;padding:5px;background:#030306;box-shadow:0 40px 100px #000b,0 0 0 1px #ffffff38,inset 0 0 0 1px #ffffff2a;position:relative;flex:none}
+    .screen{height:100%;width:100%;border-radius:47px;overflow:hidden;position:relative;background:#172244;isolation:isolate;touch-action:pan-y}
+    .wallpaper{position:absolute;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#e0c3ff 0,#829ff4 20%,#4756a7 43%,#22284e 69%,#101627 100%)}
+    .wallpaper:before,.wallpaper:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}.wallpaper:before{width:430px;height:560px;left:-125px;top:270px;transform:rotate(35deg);background:linear-gradient(135deg,#d9e8ffdd,#8b9cf088 40%,#423f9c22 75%);box-shadow:80px -100px 100px #eedbff44}.wallpaper:after{width:300px;height:480px;right:-110px;top:-35px;transform:rotate(-30deg);background:linear-gradient(160deg,#ffc6e377,#a2b8ff99 40%,#474ba833);filter:blur(18px)}
+    .status{height:46px;padding:13px 25px 0;display:flex;align-items:flex-start;justify-content:space-between;font-size:13px;font-weight:700;position:absolute;top:0;left:0;right:0;z-index:20;text-shadow:0 1px 5px #0006;cursor:pointer}.status-right{display:flex;gap:6px;align-items:center}.island{position:absolute;width:118px;height:35px;left:50%;top:9px;transform:translateX(-50%);border-radius:22px;background:#050507;z-index:22;box-shadow:0 1px 1px #ffffff16}.status-time{min-width:40px}
+    .home,.lock,.app-view,.overlay{position:absolute;inset:0}.home{padding:62px 20px 30px;display:flex;flex-direction:column;transition:opacity .2s,transform .28s}.home.hidden{opacity:0;pointer-events:none;transform:scale(.97)}.widget{height:142px;border-radius:26px;padding:17px 19px;background:linear-gradient(135deg,#ffffff32,#ffffff0c);border:1px solid #ffffff30;backdrop-filter:blur(24px);box-shadow:inset 0 1px #ffffff2e;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:24px}.widget-top{display:flex;justify-content:space-between;color:#ffffffc9;font-size:12px}.widget-date{font-size:14px;font-weight:650}.widget-time{font-size:50px;line-height:.95;letter-spacing:-.065em;font-weight:300}.widget-weather{font-size:12px;color:#ffffffce;display:flex;justify-content:space-between}.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px}.app-icon{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;padding:0;min-width:0}.icon-tile{width:59px;height:59px;border-radius:17px;display:grid;place-items:center;font-size:29px;box-shadow:0 5px 14px #0003,inset 0 1px #ffffff55;position:relative;overflow:hidden}.app-label{font-size:11px;text-shadow:0 1px 4px #0009;white-space:nowrap}.dock{margin-top:auto;border-radius:29px;background:#ffffff24;border:1px solid #ffffff2c;backdrop-filter:blur(30px);height:83px;padding:10px 12px;display:flex;justify-content:space-around;align-items:center}.dock .icon-tile{width:57px;height:57px}
+    .lock{z-index:10;text-align:center;padding:80px 22px 30px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#12152a18,#090d1922);transition:transform .35s,opacity .28s}.lock.unlocked{transform:translateY(-105%);opacity:0;pointer-events:none}.lock-date{font-size:17px;font-weight:550;margin-top:55px;text-shadow:0 2px 9px #0004}.lock-clock{font-size:94px;font-weight:250;line-height:1.08;letter-spacing:-.075em;text-shadow:0 3px 20px #0003}.lock-notification{width:100%;margin-top:38px;text-align:left;border-radius:24px;padding:14px 16px;background:#f4f3f5d9;color:#24232a;backdrop-filter:blur(28px);box-shadow:0 12px 30px #0002}.notif-head{font-size:12px;font-weight:700;display:flex;justify-content:space-between}.notif-body{font-size:13px;margin-top:5px;color:#45434a;line-height:1.4}.lock-shortcuts{margin-top:auto;width:100%;display:flex;justify-content:space-between;padding:0 12px 20px}.round-control{width:47px;height:47px;border-radius:50%;background:#0005;border:1px solid #ffffff35;font-size:21px;display:grid;place-items:center}.unlock-hint{position:absolute;bottom:15px;left:0;right:0;font-size:11px;color:#ffffffc7;text-shadow:0 1px 4px #000}
+    .home-indicator{position:absolute;z-index:50;bottom:7px;left:50%;transform:translateX(-50%);width:135px;height:5px;border-radius:9px;background:#fff;cursor:pointer;box-shadow:0 1px 4px #0004}.app-view{z-index:8;background:#f4f5f9;color:#171820;display:none;overflow:auto;padding-top:56px;padding-bottom:38px}.app-view.open{display:block;animation:open .22s ease-out}@keyframes open{from{opacity:.5;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+    .app-header{padding:10px 20px 16px;display:flex;align-items:center;justify-content:space-between}.app-title{font-size:31px;font-weight:750;letter-spacing:-.04em}.back-btn{background:#e5e8f0;color:#315baf;border-radius:18px;padding:8px 13px;font-size:14px}.app-content{padding:0 18px 22px}.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #10162b0b}.card-title{font-size:13px;color:#737582;font-weight:650;margin-bottom:8px}.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ededf1;font-size:15px}.row:last-child{border:0}.row small{color:#858692;display:block;margin-top:3px}.toggle{width:48px;height:29px;border-radius:20px;background:#d5d6dc;position:relative;transition:.2s}.toggle:after{content:"";position:absolute;width:23px;height:23px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:.2s}.toggle.on{background:#36c759}.toggle.on:after{left:22px}
+    .message-list{background:#fff;border-radius:20px;overflow:hidden}.message-item{display:flex;gap:11px;padding:13px 12px;border-bottom:1px solid #eee}.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffb1b8,#8b8dff);font-size:20px;flex:none}.message-copy{font-size:13px;color:#777;line-height:1.35}.message-copy b{font-size:15px;color:#16171c;display:block;margin-bottom:3px}.message-compose{display:flex;gap:8px;margin-top:14px}.message-compose input{min-width:0;flex:1;border:1px solid #ddd;border-radius:18px;padding:11px;color:#222;background:#fff}.send-btn{background:#3283ff;border-radius:18px;padding:0 17px}
+    .browser-bar{display:flex;gap:8px;background:#e6e7ec;padding:8px;border-radius:15px;margin-bottom:15px}.browser-bar input{border:0;background:#fff;border-radius:11px;padding:10px;text-align:center;flex:1;min-width:0;color:#353640}.browser-card{background:white;border-radius:20px;padding:22px 18px;min-height:340px}.browser-card h2{font-size:29px;letter-spacing:-.04em;margin:12px 0}.browser-card p{color:#666;line-height:1.55}.browser-search{background:#f0f1f5;border-radius:12px;padding:12px;margin:22px 0;color:#999}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.photo{aspect-ratio:1;border-radius:9px;background:linear-gradient(145deg,#eea6a8,#8763a9 48%,#263d6f);display:grid;place-items:center;font-size:27px}.photo:nth-child(3n+2){background:linear-gradient(150deg,#fbd78c,#ef917f,#7c6bb1)}.photo:nth-child(3n){background:linear-gradient(150deg,#9de6d1,#4e9bc0,#344876)}
+    .camera-ui{position:absolute;inset:0;background:#111;color:white;display:none;z-index:15;padding-top:54px}.camera-ui.open{display:block}.camera-preview{position:absolute;inset:48px 0 125px;background:radial-gradient(ellipse at 60% 44%,#a7c7e4,#758f9b 22%,#263644 57%,#111923);overflow:hidden}.camera-preview:before{content:"";position:absolute;inset:45% -15% -40%;background:linear-gradient(120deg,#749b68,#234039);transform:rotate(-10deg)}.camera-controls{position:absolute;bottom:38px;left:0;right:0;display:flex;justify-content:space-around;align-items:center}.shutter{width:68px;height:68px;border:5px solid white;border-radius:50%;background:#ffffff55}.camera-close{position:absolute;right:21px;top:63px;background:#ffffff24;border-radius:20px;padding:9px 13px;z-index:2}
+    .overlay{z-index:30;display:none;padding:60px 17px 28px;background:linear-gradient(#18203adf,#20294be9);backdrop-filter:blur(30px);overflow:auto}.overlay.open{display:block;animation:open .2s}.overlay h2{font-size:30px;margin:12px 4px 20px}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.control-tile{background:#ffffff24;border:1px solid #ffffff1a;border-radius:21px;padding:15px;min-height:84px;font-size:13px}.control-tile .big{font-size:23px;display:block;margin-bottom:7px}.control-tile.active{background:#558aff}.brightness{height:98px;border-radius:22px;background:linear-gradient(0deg,#fff,#ffffff73);color:#333;padding:15px;margin-top:11px;font-size:13px}.overlay-close{background:#ffffff28;border-radius:20px;padding:9px 14px;margin-top:16px}.toast{position:absolute;z-index:45;top:51px;left:50%;transform:translate(-50%,-12px);background:#15151bd9;color:#fff;border-radius:20px;padding:9px 15px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){body{padding:0;background:#05060a}.layout{width:100%;height:100dvh;justify-content:center}.intro{display:none}.device{width:min(100vw,480px);height:100dvh;min-height:0;border:0;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}.island{top:10px}.status{padding-top:15px}.lock{padding-top:72px}.lock-date{margin-top:52px}.home-indicator{bottom:8px}.home{padding-top:63px}}
+    @media(max-height:700px) and (min-width:761px){.device{height:calc(100dvh - 20px);min-height:0;width:350px}.widget{height:120px}.widget-time{font-size:43px}.app-grid{gap:13px 8px}.icon-tile{width:53px;height:53px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <div class="sidebar">
-    <div class="brand">KUKIRIN LIFE</div>
-
-    <div class="status-box">
-      <div><strong>Budżet:</strong> <span id="money">500 zł</span></div>
-      <div><strong>Hulajnoga:</strong> <span id="currentVehicle">Kukirin S1 Pro</span></div>
-      <div><strong>Tryb:</strong> <span id="mode">Pieszo</span></div>
-      <div><strong>Prędkość:</strong> <span id="speed">0 km/h</span></div>
-      <div><strong>Status:</strong> <span id="status">Miasto gotowe</span></div>
-    </div>
-
-    <div>
-      <div class="panel-title">Sklep</div>
-      <div class="shop" id="shop"></div>
-    </div>
-
-    <div>
-      <div class="panel-title">Garaż</div>
-      <div class="garage" id="garage"></div>
-    </div>
-  </div>
-
-  <div class="viewport">
-    <div id="messageBox" class="message">Demo testowa — Kraków</div>
-    <div class="hint">W/A/S/D • Shift • E</div>
-  </div>
-
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script>
-    const moneyEl = document.getElementById("money");
-    const currentVehicleEl = document.getElementById("currentVehicle");
-    const modeEl = document.getElementById("mode");
-    const speedEl = document.getElementById("speed");
-    const statusEl = document.getElementById("status");
-    const msgEl = document.getElementById("messageBox");
-    const shopEl = document.getElementById("shop");
-    const garageEl = document.getElementById("garage");
-
-    const vehicles = {
-      free: { id:"free", name:"Kukirin S1 Pro", price:0, topSpeed:30, accel:1.0, color:0x7dd3fc },
-      s1max: { id:"s1max", name:"Kukirin S1 Max", price:1200, topSpeed:35, accel:1.12, color:0x8b5cf6 },
-      s3pro: { id:"s3pro", name:"Kukirin S3 Pro", price:2200, topSpeed:38, accel:1.2, color:0xf97316 },
-      g2: { id:"g2", name:"Kukirin G2", price:2800, topSpeed:42, accel:1.28, color:0x22c55e },
-      g2master: { id:"g2master", name:"Kukirin G2 Master", price:3400, topSpeed:46, accel:1.33, color:0xa78bfa },
-      g2pro: { id:"g2pro", name:"Kukirin G2 Pro", price:4200, topSpeed:48, accel:1.38, color:0x60a5fa },
-      g2max: { id:"g2max", name:"Kukirin G2 Max", price:5100, topSpeed:50, accel:1.42, color:0xf472b6 },
-      g3: { id:"g3", name:"Kukirin G3", price:6200, topSpeed:55, accel:1.48, color:0x2dd4bf },
-      g3pro: { id:"g3pro", name:"Kukirin G3 Pro", price:7800, topSpeed:60, accel:1.58, color:0xfacc15 },
-      g4: { id:"g4", name:"Kukirin G4", price:9800, topSpeed:64, accel:1.68, color:0xe879f9 },
-      g4ultra: { id:"g4ultra", name:"Kukirin G4 Ultra", price:12500, topSpeed:68, accel:1.8, color:0x34d399 },
-      g4max: { id:"g4max", name:"Kukirin G4 Max", price:14500, topSpeed:72, accel:1.9, color:0x10b981 },
-      t3: { id:"t3", name:"Kukirin T3", price:17000, topSpeed:76, accel:2.05, color:0x38bdf8 },
-      t4: { id:"t4", name:"Kukirin T4", price:21500, topSpeed:80, accel:2.15, color:0xf59e0b },
-      m4pro: { id:"m4pro", name:"Kukirin M4 Pro", price:28000, topSpeed:85, accel:2.3, color:0xa78bfa },
-      m4max: { id:"m4max", name:"Kukirin M4 Max", price:33000, topSpeed:90, accel:2.45, color:0xf87171 }
-    };
-
-    const state = {
-      money:500,
-      owned:["free"],
-      currentVehicleId:"free",
-      lastMessage:"Miasto gotowe",
-      player:{ x:0, z:0, vx:0, vz:0, angle:0, speed:0, mode:"walk", group:null },
-      police:[],
-      arrested:false,
-      arrestTimer:0
-    };
-
-    const keys = {};
-    const viewport = document.querySelector(".viewport");
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x000000);
-    scene.fog = new THREE.Fog(0x000000, 25, 120);
-
-    const renderer = new THREE.WebGLRenderer({ antialias:true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    viewport.appendChild(renderer.domElement);
-
-    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 2000);
-    camera.position.set(0, 7, 12);
-
-    const hemi = new THREE.HemisphereLight(0xcfe8ff, 0x2a3524, 1.2);
-    scene.add(hemi);
-
-    const sun = new THREE.DirectionalLight(0xffffff, 1.1);
-    sun.position.set(20, 28, 10);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    scene.add(sun);
-
-    function setMessage(text){
-      state.lastMessage = text;
-      msgEl.textContent = text;
-      statusEl.textContent = text;
-    }
-
-    function updateHud(){
-      moneyEl.textContent = state.money + " zł";
-      currentVehicleEl.textContent = vehicles[state.currentVehicleId].name;
-      modeEl.textContent = state.player.mode === "walk" ? "Pieszo" : "Hulajnoga";
-      speedEl.textContent = Math.round(state.player.speed * 1.8) + " km/h";
-      statusEl.textContent = state.lastMessage;
-    }
-
-    function createScooter(color){
-      const group = new THREE.Group();
-
-      const bodyMat = new THREE.MeshStandardMaterial({ color, metalness:0.55, roughness:0.45 });
-      const darkMat = new THREE.MeshStandardMaterial({ color:0x111827, metalness:0.4, roughness:0.7 });
-      const metalMat = new THREE.MeshStandardMaterial({ color:0xe5e7eb, metalness:0.8, roughness:0.4 });
-
-      const main = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.38, 1.2), bodyMat);
-      main.position.y = 0.7; group.add(main);
-
-      const deck = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.2, 1.0), darkMat);
-      deck.position.y = 0.45; group.add(deck);
-
-      const stem = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.8, 0.12), metalMat);
-      stem.position.set(1.4, 1.2, 0); group.add(stem);
-
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.55, 0.8), bodyMat);
-      head.position.set(1.0, 0.95, 0); group.add(head);
-
-      const wheelGeo = new THREE.CylinderGeometry(0.38,0.38,0.25,18);
-      const wheelMat = new THREE.MeshStandardMaterial({ color:0x111827, roughness:0.9 });
-
-      [[-0.9,0.38,0.72],[0.9,0.38,0.72],[-0.9,0.38,-0.72],[0.9,0.38,-0.72]].forEach(([x,y,z]) => {
-        const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-        wheel.rotation.z = Math.PI / 2;
-        wheel.position.set(x,y,z);
-        group.add(wheel);
-      });
-
-      const light = new THREE.Mesh(
-        new THREE.BoxGeometry(0.18, 0.14, 0.4),
-        new THREE.MeshStandardMaterial({ color:0xfef3c7, emissive:0xfff6b2, emissiveIntensity:0.9 })
-      );
-      light.position.set(1.9, 0.92, 0); group.add(light);
-
-      group.traverse(obj => { if(obj.isMesh){ obj.castShadow = true; obj.receiveShadow = true; } });
-      return group;
-    }
-
-    function createPolice(){
-      const group = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color:0xf8fafc, metalness:0.45, roughness:0.6 });
-      const dark = new THREE.MeshStandardMaterial({ color:0x111827, roughness:0.8 });
-      const lite = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0x60a5fa, emissiveIntensity:0.9 });
-
-      const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, 1.0), bodyMat);
-      body.position.y = 0.7; group.add(body);
-
-      const roof = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.4, 0.8), dark);
-      roof.position.y = 1.25; group.add(roof);
-
-      const blue = new THREE.Mesh(new THREE.BoxGeometry(0.25,0.18,0.18), lite);
-      blue.position.set(-0.3,1.3,0.52); group.add(blue);
-
-      const redMat = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xef4444, emissiveIntensity:0.9 });
-      const red = new THREE.Mesh(new THREE.BoxGeometry(0.25,0.18,0.18), redMat);
-      red.position.set(0.3,1.3,0.52); group.add(red);
-
-      const wheelGeo = new THREE.CylinderGeometry(0.28,0.28,0.2,16);
-      const wheelMat = new THREE.MeshStandardMaterial({ color:0x111827 });
-      [-0.8,0.8].forEach(x => {
-        [-0.52,0.52].forEach(z => {
-          const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-          wheel.rotation.z = Math.PI / 2;
-          wheel.position.set(x,0.34,z);
-          group.add(wheel);
-        });
-      });
-      return group;
-    }
-
-    function buildCity(){
-      const ground = new THREE.Mesh(
-        new THREE.BoxGeometry(120, 0.8, 120),
-        new THREE.MeshStandardMaterial({ color:0x6d9b4e, roughness:1 })
-      );
-      ground.position.y = -0.4; ground.receiveShadow = true; scene.add(ground);
-
-      const roads = [
-        {x:0,z:0,w:118,d:18},{x:0,z:28,w:118,d:18},{x:0,z:-28,w:118,d:18},
-        {x:-28,z:0,w:18,d:118},{x:28,z:0,w:18,d:118},{x:0,z:52,w:50,d:18},{x:-20,z:-48,w:18,d:40}
-      ];
-      roads.forEach(r => {
-        const road = new THREE.Mesh(new THREE.BoxGeometry(r.w,0.08,r.d), new THREE.MeshStandardMaterial({ color:0x2d3748, roughness:0.9 }));
-        road.position.set(r.x,0.04,r.z); road.receiveShadow = true; scene.add(road);
-        const stripeMat = new THREE.MeshStandardMaterial({ color:0xf8fafc, emissive:0x303030 });
-        if(r.w > r.d){
-          for(let i=-10;i<=10;i++){
-            const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.2,0.02,0.25), stripeMat);
-            stripe.position.set(i*5.2,0.1,0); road.add(stripe);
-          }
-        } else {
-          for(let i=-10;i<=10;i++){
-            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.25,0.02,3.2), stripeMat);
-            stripe.position.set(0,0.1,i*5.2); road.add(stripe);
-          }
-        }
-      });
-
-      const blocks = [
-        [-42,-42,12,12,11,0x334155],[-42,18,12,11,14,0x2d3748],[-42,42,18,12,17,0x374151],
-        [18,-42,12,12,15,0x475569],[18,18,12,12,12,0x475569],[42,-14,12,12,14,0x334155],
-        [42,34,16,14,16,0x4b5563],[-18,52,16,10,14,0x374151],[-18,-52,14,12,15,0x334155],[0,-52,16,12,14,0x475569]
-      ];
-      blocks.forEach(([x,z,w,d,h,color]) => {
-        const b = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({ color, roughness:0.9 }));
-        b.position.set(x,h/2,z); b.castShadow = true; b.receiveShadow = true; scene.add(b);
-      });
-
-      const park = new THREE.Mesh(new THREE.BoxGeometry(18,0.2,16), new THREE.MeshStandardMaterial({ color:0x4ade80, roughness:1 }));
-      park.position.set(-18,0.15,-18); scene.add(park);
-    }
-
-    function renderShop(){
-      shopEl.innerHTML = "";
-      Object.values(vehicles).forEach(vehicle => {
-        const item = document.createElement("div");
-        item.className = "vehicle-item";
-
-        const left = document.createElement("div");
-        left.innerHTML = '<div class="vehicle-name">' + vehicle.name + '</div><div class="vehicle-meta">' + vehicle.topSpeed + ' km/h • ' + vehicle.accel.toFixed(2) + 'x</div>';
-
-        const right = document.createElement("div");
-        right.style.display = "flex"; right.style.flexDirection = "column"; right.style.alignItems = "flex-end"; right.style.gap = "4px";
-
-        const price = document.createElement("div");
-        price.className = "vehicle-price";
-        price.textContent = vehicle.price === 0 ? "DARMO" : vehicle.price + " zł";
-
-        const btn = document.createElement("button");
-        btn.textContent = state.owned.includes(vehicle.id) ? "UŻYJ" : "KUP";
-        if(state.owned.includes(vehicle.id)) btn.classList.add("secondary");
-
-        btn.onclick = () => {
-          if(state.owned.includes(vehicle.id)){
-            state.currentVehicleId = vehicle.id; state.player.mode = "scooter"; setMessage("Wybrano: " + vehicle.name);
-          } else {
-            if(state.money >= vehicle.price){
-              state.money -= vehicle.price; state.owned.push(vehicle.id); state.currentVehicleId = vehicle.id; state.player.mode = "scooter"; setMessage("Kupiono: " + vehicle.name);
-            } else {
-              setMessage("Za mało pieniędzy!");
-            }
-          }
-          renderShop(); renderGarage(); updateHud();
-        };
-
-        right.append(price, btn); item.append(left, right); shopEl.appendChild(item);
-      });
-    }
-
-    function renderGarage(){
-      garageEl.innerHTML = "";
-      state.owned.forEach(vehicleId => {
-        const v = vehicles[vehicleId];
-        const item = document.createElement("div");
-        item.className = "vehicle-item";
-
-        const left = document.createElement("div");
-        left.innerHTML = '<div class="vehicle-name">' + v.name + '</div><div class="vehicle-meta">' + v.topSpeed + ' km/h</div>';
-
-        const right = document.createElement("div");
-        const btn = document.createElement("button");
-        btn.classList.add("secondary");
-        btn.textContent = (state.currentVehicleId === vehicleId && state.player.mode === "scooter") ? "AKTYWNA" : "UŻYJ";
-        btn.disabled = (state.currentVehicleId === vehicleId && state.player.mode === "scooter");
-
-        btn.onclick = () => {
-          state.currentVehicleId = vehicleId; state.player.mode = "scooter";
-          setMessage("Aktywowano: " + v.name);
-          renderShop(); renderGarage(); updateHud();
-        };
-
-        right.appendChild(btn); item.append(left, right); garageEl.appendChild(item);
-      });
-    }
-
-    function toggleMode(){
-      if(state.player.mode === "walk"){
-        state.player.mode = "scooter"; setMessage("Wsiadłeś na " + vehicles[state.currentVehicleId].name);
-      } else {
-        state.player.mode = "walk"; setMessage("Wysiadłeś z hulajnogi");
-      }
-      renderGarage(); updateHud();
-    }
-
-    function getCurrentVehicle(){ return vehicles[state.currentVehicleId]; }
-
-    function resizeRenderer(){
-      const w = viewport.clientWidth;
-      const h = viewport.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
-
-    function handleInput(dt){
-      let x = 0, z = 0;
-      if(keys["KeyW"] || keys["ArrowUp"]) z -= 1;
-      if(keys["KeyS"] || keys["ArrowDown"]) z += 1;
-      if(keys["KeyA"] || keys["ArrowLeft"]) x -= 1;
-      if(keys["KeyD"] || keys["ArrowRight"]) x += 1;
-
-      const len = Math.hypot(x, z);
-      if(len > 0){ x /= len; z /= len; }
-
-      const vehicle = getCurrentVehicle();
-      const walkingSpeed = 8.5;
-      const boost = (keys["ShiftLeft"] || keys["ShiftRight"]) && state.player.mode === "scooter" ? 1.25 : 1;
-      const maxSpeed = state.player.mode === "walk" ? walkingSpeed : vehicle.topSpeed * 0.9 * boost;
-      const accel = state.player.mode === "walk" ? 16 : vehicle.accel * 8;
-
-      if(len > 0){
-        const tx = x * maxSpeed;
-        const tz = z * maxSpeed;
-        state.player.vx = THREE.MathUtils.lerp(state.player.vx, tx, accel * dt * 0.12);
-        state.player.vz = THREE.MathUtils.lerp(state.player.vz, tz, accel * dt * 0.12);
-        state.player.angle = Math.atan2(state.player.vz, state.player.vx);
-        state.player.speed = Math.hypot(state.player.vx, state.player.vz);
-      } else {
-        state.player.vx *= 0.8;
-        state.player.vz *= 0.8;
-        state.player.speed *= 0.8;
-        if(Math.abs(state.player.vx) < 0.05) state.player.vx = 0;
-        if(Math.abs(state.player.vz) < 0.05) state.player.vz = 0;
-      }
-
-      state.player.x += state.player.vx * dt;
-      state.player.z += state.player.vz * dt;
-      state.player.x = THREE.MathUtils.clamp(state.player.x, -52, 52);
-      state.player.z = THREE.MathUtils.clamp(state.player.z, -52, 52);
-
-      state.player.group.position.set(state.player.x, 0.4, state.player.z);
-      state.player.group.rotation.y = -state.player.angle + Math.PI / 2;
-    }
-
-    function updatePolice(dt){
-      state.police.forEach(cop => {
-        const dist = Math.hypot(state.player.x - cop.x, state.player.z - cop.z);
-
-        if(dist < 18 && state.player.speed > 6){
-          cop.chasing = true; setMessage("Policja: Zatrzymaj się!");
-        } else if(dist > 30){
-          cop.chasing = false;
-        }
-
-        if(cop.chasing){
-          const angle = Math.atan2(state.player.z - cop.z, state.player.x - cop.x);
-          cop.x += Math.cos(angle) * 9.5 * dt * 10;
-          cop.z += Math.sin(angle) * 9.5 * dt * 10;
-          cop.group.position.set(cop.x, 0.2, cop.z);
-          cop.group.rotation.y = -angle + Math.PI / 2;
-
-          if(dist < 2.2){
-            state.money = Math.max(0, state.money - 150);
-            state.player.x = 0; state.player.z = 0; state.player.vx = 0; state.player.vz = 0;
-            state.player.mode = "walk"; state.player.speed = 0;
-            state.arrested = true; state.arrestTimer = 2.6;
-            setMessage("Aresztowanie! Strata 150 zł.");
-          }
-        } else {
-          cop.group.rotation.y += dt * 0.8;
-          cop.group.position.x += Math.cos(cop.group.rotation.y) * 0.12;
-          cop.group.position.z += Math.sin(cop.group.rotation.y) * 0.12;
-          if(Math.abs(cop.group.position.x) > 48 || Math.abs(cop.group.position.z) > 48){
-            cop.group.rotation.y += Math.PI;
-          }
-          cop.x = cop.group.position.x; cop.z = cop.group.position.z;
-        }
-      });
-
-      if(state.arrested){
-        state.arrestTimer -= dt;
-        if(state.arrestTimer <= 0){
-          state.arrested = false; setMessage("Możesz wrócić do jazdy.");
-        }
-      }
-    }
-
-    function updateCamera(){
-      const offset = new THREE.Vector3(Math.cos(state.player.angle)*-9, 7, Math.sin(state.player.angle)*-9);
-      const target = new THREE.Vector3(state.player.x + offset.x, 7, state.player.z + offset.z);
-      camera.position.lerp(target, 0.08);
-      camera.lookAt(state.player.x, 1.2, state.player.z);
-    }
-
-    function addPolice(){
-      const positions = [{x:-18,z:-42},{x:35,z:38}];
-      positions.forEach(p => {
-        const cop = createPolice();
-        cop.position.set(p.x,0,p.z); scene.add(cop);
-        state.police.push({ x:p.x, z:p.z, group:cop, chasing:false });
-      });
-    }
-
-    function animate(){
-      handleInput(1/60);
-      updatePolice(1/60);
-      updateCamera();
-      renderer.render(scene, camera);
-      updateHud();
-      requestAnimationFrame(animate);
-    }
-
-    function init(){
-      buildCity();
-      addPolice();
-
-      const player = createScooter(vehicles.free.color);
-      player.position.set(0,0.4,0);
-      scene.add(player);
-      state.player.group = player;
-
-      renderShop(); renderGarage(); updateHud();
-      setMessage("Demo testowa — Kraków");
-
-      resizeRenderer();
-      window.addEventListener("resize", resizeRenderer);
-
-      window.addEventListener("keydown", e => { keys[e.code] = true; if(e.code === "KeyE") toggleMode(); });
-      window.addEventListener("keyup", e => { keys[e.code] = false; });
-    }
-
-    init();
-    requestAnimationFrame(animate);
-  </script>
+  <main class="layout">
+    <aside class="intro"><div class="eyebrow">Interaktywny koncept</div><h1>iPhone 18 Pro Max <span>iOS 27</span></h1><p>Przeglądarkowy, klikalny prototyp inspirowany interfejsem iPhone’a. Zablokuj, odblokuj i sprawdź aplikacje — to wizualna symulacja, nie prawdziwy iOS.</p><div class="key-help"><b>Jak używać</b><br>• Kliknij ekran blokady, aby odblokować<br>• Dotknij ikon, żeby otworzyć aplikacje<br>• Kliknij wyspę/status, aby otworzyć Centrum sterowania<br>• Kliknij dolny pasek, aby wrócić do ekranu głównego</div></aside>
+    <section class="device" aria-label="Symulator iPhone 18 Pro Max">
+      <div class="screen" id="screen">
+        <div class="wallpaper"></div>
+        <div class="status" id="statusBar" aria-label="Pasek statusu"><span class="status-time" id="statusTime">9:41</span><span class="island" id="island"></span><span class="status-right"><span>▮▮▮</span><span>◉</span><span>▰</span></span></div>
+        <section class="home hidden" id="homeScreen" aria-label="Ekran główny">
+          <div class="widget"><div class="widget-top"><span class="widget-date" id="dateText">Piątek, 27 listopada</span><span>☀️ 18°</span></div><div class="widget-time" id="homeClock">9:41</div><div class="widget-weather"><span>Kraków · Słonecznie</span><span>Odczuwalna 17°</span></div></div>
+          <div class="app-grid" id="appGrid"></div>
+          <div class="dock" id="dock"></div>
+        </section>
+        <section class="lock" id="lockScreen" aria-label="Ekran blokady">
+          <div class="lock-date" id="lockDate">Piątek, 27 listopada</div><div class="lock-clock" id="lockClock">9:41</div>
+          <div class="lock-notification"><div class="notif-head"><span>◉  Wiadomości</span><span>teraz</span></div><div class="notif-body"><b>Ola</b> Hej! Widzimy się dzisiaj? 😊</div></div>
+          <div class="lock-shortcuts"><button class="round-control" id="flashlight" aria-label="Latarka">◉</button><button class="round-control" id="lockCamera" aria-label="Aparat">📷</button></div><div class="unlock-hint">Dotknij, aby odblokować</div>
+        </section>
+        <section class="app-view" id="appView"></section>
+        <section class="camera-ui" id="cameraUI"><button class="camera-close" id="cameraClose">Gotowe</button><div class="camera-preview"></div><div class="camera-controls"><span>▧</span><button class="shutter" id="shutter" aria-label="Zrób zdjęcie"></button><span>↻</span></div></section>
+        <section class="overlay" id="controlCenter"><h2>Centrum sterowania</h2><div class="control-grid"><button class="control-tile active" data-toggle="tryb samolotowy"><span class="big">✈️</span>Tryb samolotowy</button><button class="control-tile active" data-toggle="Wi-Fi"><span class="big">◉</span>Wi-Fi</button><button class="control-tile" data-toggle="Bluetooth"><span class="big">ᛒ</span>Bluetooth</button><button class="control-tile active" data-toggle="Dane komórkowe"><span class="big">▥</span>Dane komórkowe</button></div><div class="brightness">☼ &nbsp; Jasność</div><div class="brightness" style="height:68px;background:linear-gradient(90deg,#ffffff,#ffffff44);color:white">♫ &nbsp; Odtwarzane teraz<br><small style="opacity:.75">Nic nie jest odtwarzane</small></div><button class="overlay-close" id="closeControl">Gotowe</button></section>
+        <div class="toast" id="toast"></div><button class="home-indicator" id="homeIndicator" aria-label="Ekran główny"></button>
+      </div>
+    </section>
+  </main>
+<script>
+  const apps=[
+    {id:'messages',name:'Wiadomości',icon:'💬',color:'linear-gradient(145deg,#65e36f,#12a947)'},
+    {id:'calendar',name:'Kalendarz',icon:'📅',color:'linear-gradient(145deg,#fff,#e7e8ef)'},
+    {id:'photos',name:'Zdjęcia',icon:'🌈',color:'linear-gradient(145deg,#fff,#f1f2f5)'},
+    {id:'camera',name:'Aparat',icon:'📷',color:'linear-gradient(145deg,#555965,#14151a)'},
+    {id:'weather',name:'Pogoda',icon:'☀️',color:'linear-gradient(145deg,#70d4ff,#2474db)'},
+    {id:'clock',name:'Zegar',icon:'◷',color:'linear-gradient(145deg,#44464d,#15161a)'},
+    {id:'maps',name:'Mapy',icon:'🗺️',color:'linear-gradient(145deg,#d2f3c7,#7cb9e5)'},
+    {id:'settings',name:'Ustawienia',icon:'⚙️',color:'linear-gradient(145deg,#c7c9d0,#70737e)'},
+    {id:'notes',name:'Notatki',icon:'📝',color:'linear-gradient(145deg,#fff6b8,#f0c952)'},
+    {id:'music',name:'Muzyka',icon:'♫',color:'linear-gradient(145deg,#ff8ec4,#b82f78)'},
+    {id:'health',name:'Zdrowie',icon:'♥',color:'linear-gradient(145deg,#ff9b9b,#ed3151)'},
+    {id:'files',name:'Pliki',icon:'📁',color:'linear-gradient(145deg,#8ad4ff,#3688df)'},
+    {id:'safari',name:'Safari',icon:'🧭',color:'linear-gradient(145deg,#f8fbff,#cbd9ff)'},
+    {id:'phone',name:'Telefon',icon:'☎',color:'linear-gradient(145deg,#66ed93,#18a94b)'},
+    {id:'mail',name:'Mail',icon:'✉️',color:'linear-gradient(145deg,#90c9ff,#2875dd)'},
+    {id:'wallet',name:'Portfel',icon:'▣',color:'linear-gradient(145deg,#474a55,#17191f)'}
+  ];
+  const $=s=>document.querySelector(s), home=$('#homeScreen'), lock=$('#lockScreen'), appView=$('#appView'), camera=$('#cameraUI'), control=$('#controlCenter');let opened=false,toastTimer;
+  function clockText(){return new Intl.DateTimeFormat('pl-PL',{hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}
+  function updateTime(){const t=clockText();$('#statusTime').textContent=t;$('#homeClock').textContent=t;$('#lockClock').textContent=t;const d=new Intl.DateTimeFormat('pl-PL',{weekday:'long',day:'numeric',month:'long'}).format(new Date());$('#dateText').textContent=d;$('#lockDate').textContent=d.charAt(0).toUpperCase()+d.slice(1)}
+  function iconButton(app){return `<button class="app-icon" data-app="${app.id}" aria-label="Otwórz ${app.name}"><span class="icon-tile" style="background:${app.color}">${app.icon}</span><span class="app-label">${app.name}</span></button>`}
+  $('#appGrid').innerHTML=apps.map(iconButton).join('');$('#dock').innerHTML=['phone','safari','messages','music'].map(id=>iconButton(apps.find(a=>a.id===id))).join('');
+  function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100)}
+  function unlock(){if(opened)return;opened=true;lock.classList.add('unlocked');home.classList.remove('hidden')}
+  function goHome(){camera.classList.remove('open');control.classList.remove('open');appView.classList.remove('open');appView.innerHTML='';home.classList.remove('hidden');if(!opened)unlock()}
+  function openCamera(){unlock();appView.classList.remove('open');camera.classList.add('open')}
+  function appShell(title,body,back=''){return `<header class="app-header"><button class="back-btn" data-back>${back||'‹ Wstecz'}</button><div class="app-title">${title}</div><span style="width:55px"></span></header><div class="app-content">${body}</div>`}
+  function openApp(id){unlock();if(id==='camera'){openCamera();return}camera.classList.remove('open');const app=apps.find(a=>a.id===id);if(!app)return;let body='',title=app.name;
+    if(id==='settings')body=`<div class="card"><div class="card-title">APPLE ID</div><div class="row"><span>👤 &nbsp; Kacper</span><span>›</span></div></div><div class="card"><div class="row"><span>✈️ &nbsp; Tryb samolotowy</span><button class="toggle" data-switch></button></div><div class="row"><span>◉ &nbsp; Wi-Fi<small>Domowa sieć</small></span><button class="toggle on" data-switch></button></div><div class="row"><span>ᛒ &nbsp; Bluetooth<small>Włączony</small></span><button class="toggle on" data-switch></button></div><div class="row"><span>▰ &nbsp; Bateria</span><span>›</span></div></div><div class="card"><div class="card-title">OGÓLNE</div><div class="row"><span>Aktualizacja iOS</span><span style="color:#898b94">iOS 27 Concept　›</span></div><div class="row"><span>Wyświetlacz i jasność</span><span>›</span></div><div class="row"><span>Dostępność</span><span>›</span></div></div>`;
+    else if(id==='messages')body=`<div class="message-list"><div class="message-item"><span class="avatar">👩🏻</span><div class="message-copy"><b>Ola <small style="float:right;color:#888;font-weight:400">9:38</small></b>Hej! Widzimy się dzisiaj? 😊</div></div><div class="message-item"><span class="avatar" style="background:linear-gradient(135deg,#a4d5ff,#6881e8)">👨🏻</span><div class="message-copy"><b>Mama <small style="float:right;color:#888;font-weight:400">Wczoraj</small></b>Daj znać, jak dojedziesz ❤️</div></div><div class="message-item"><span class="avatar" style="background:linear-gradient(135deg,#f9d487,#f28a77)">👨🏽</span><div class="message-copy"><b>Bartek <small style="float:right;color:#888;font-weight:400">Wtorek</small></b>Wysyłam Ci zdjęcia!</div></div></div><div class="message-compose"><input id="msgInput" placeholder="Wiadomość iMessage"><button class="send-btn" id="sendMsg">Wyślij</button></div>`;
+    else if(id==='safari')body=`<div class="browser-bar"><span>◉</span><input id="urlInput" value="https://www.apple.com" aria-label="Adres strony"><button id="reload">↻</button></div><div class="browser-card"><div style="font-size:12px;color:#777">✦ &nbsp; STRONA STARTOWA</div><h2>Witaj w Safari</h2><div class="browser-search">⌕ &nbsp; Szukaj lub wpisz adres</div><p>Twoje ulubione strony pojawią się tutaj. To jest demonstracyjny widok przeglądarki.</p><div style="display:flex;gap:8px;margin-top:20px"><span class="avatar"></span><span class="avatar">◎</span><span class="avatar">▶</span></div></div>`;
+    else if(id==='photos')body=`<div class="card"><div class="card-title">Dzisiaj · Ostatnie</div><div class="photo-grid">${['🌅','🏞️','🌊','🌸','🌆','🐈','🌳','☁️','🏙️','🌻','🚲','🌙'].map(x=>`<div class="photo">${x}</div>`).join('')}</div></div>`;
+    else if(id==='calendar')body=`<div class="card" style="text-align:center;padding:24px"><div class="card-title">PIĄTEK</div><div style="font-size:72px;font-weight:250">27</div><div>Listopad 2026</div></div><div class="card"><div class="card-title">DZISIAJ</div><div class="row"><span>☀️ &nbsp; Spacer w parku</span><span>14:30</span></div><div class="row"><span>📞 &nbsp; Zadzwonić do Oli</span><span>18:00</span></div></div>`;
+    else if(id==='weather')body=`<div class="card" style="text-align:center;background:linear-gradient(145deg,#80caff,#426ee5);color:white;padding:28px"><div>Kraków</div><div style="font-size:65px;font-weight:250">18°</div><div>Słonecznie</div><div style="margin-top:16px">H:20°　L:12°</div></div><div class="card"><div class="card-title">PROGNOZA GODZINOWA</div><div class="row">☀️  Teraz <span>18°</span></div><div class="row">🌤️  13:00 <span>19°</span></div><div class="row">☀️  14:00 <span>20°</span></div></div>`;
+    else if(id==='clock')body=`<div class="card" style="text-align:center;padding:36px"><div style="font-size:58px;font-weight:250">${clockText()}</div><div style="color:#888">Kraków</div></div><div class="card"><div class="row"><span>⏱️ &nbsp; Stoper</span><button class="back-btn" data-action="Stoper uruchomiony">Start</button></div><div class="row"><span>⏲️ &nbsp; Minutnik</span><span>›</span></div><div class="row"><span>🌙 &nbsp; Sen</span><span>›</span></div></div>`;
+    else if(id==='notes')body=`<div class="card"><div class="card-title">NOWA NOTATKA</div><textarea style="width:100%;height:180px;border:0;resize:none;font:16px inherit;outline:0;color:#222" placeholder="Zacznij pisać…"></textarea></div><div class="card">Pomysły na weekend　✏️</div>`;
+    else if(id==='phone')body=`<div class="card"><div class="card-title">OSTATNIE</div><div class="row">📞 &nbsp; Ola <span style="color:#888">Dzisiaj, 9:20</span></div><div class="row">📞 &nbsp; Mama <span style="color:#888">Wczoraj, 20:14</span></div><div class="row">📞 &nbsp; Bartek <span style="color:#888">Wtorek, 16:42</span></div></div><div class="card" style="text-align:center;padding:25px;font-size:28px">1　2　3<br>4　5　6<br>7　8　9<br>*　0　#<br><button class="send-btn" style="margin-top:18px;padding:12px 40px" data-action="Wybieranie numeru">☎</button></div>`;
+    else if(id==='music')body=`<div class="card" style="text-align:center;padding:35px"><div style="font-size:90px">🎵</div><h2>Muzyka</h2><p style="color:#777">Odkrywaj ulubione utwory</p><button class="send-btn" style="padding:12px 22px" data-action="Otworzono bibliotekę muzyki">Otwórz bibliotekę</button></div>`;
+    else if(id==='maps')body=`<div class="card" style="height:390px;background:linear-gradient(130deg,#d5e8ca,#e7edcc 38%,#b4d5b9 39%,#dce8cf 55%,#c2d7e9 56%,#d8e8d0);display:grid;place-items:center;text-align:center"><div style="background:#ffffffdf;padding:14px 18px;border-radius:16px;box-shadow:0 4px 12px #0002">📍<br><b>Kraków</b><br><small>Twoja lokalizacja</small></div></div>`;
+    else if(id==='mail')body=`<div class="card"><div class="card-title">SKRZYNKA ODBIORCZA</div><div class="row"><span>✉️ &nbsp; Potwierdzenie zamówienia<small>Sklep · 10:12</small></span></div><div class="row"><span>✉️ &nbsp; Plan na weekend<small>Ola · Wczoraj</small></span></div></div>`;
+    else if(id==='health')body=`<div class="card" style="text-align:center;padding:28px"><div style="font-size:45px;color:#ec526c">♥</div><h2>Podsumowanie</h2><p>Kroki dzisiaj</p><strong style="font-size:34px">6 248</strong><p style="color:#888">Cel: 10 000 kroków</p></div><div class="card"><div class="row">Aktywność <span>›</span></div><div class="row">Sen <span>›</span></div></div>`;
+    else if(id==='files')body=`<div class="card"><div class="card-title">OSTATNIE</div><div class="row">📄 &nbsp; Dokumenty <span>›</span></div><div class="row">🗂️ &nbsp; Pobrane <span>›</span></div><div class="row">☁️ &nbsp; iCloud Drive <span>›</span></div></div>`;
+    else if(id==='wallet')body=`<div class="card" style="background:linear-gradient(135deg,#343b5f,#131729);color:white;height:190px;display:flex;flex-direction:column;justify-content:space-between"><b> Pay</b><span style="font-size:22px">••••　••••　••••　2048</span><span>Kacper</span></div><div class="card">Karty i bilety</div>`;
+    appView.innerHTML=appShell(title,body);appView.classList.add('open');home.classList.add('hidden');
+  }
+  document.addEventListener('click',e=>{const app=e.target.closest('[data-app]');if(app){openApp(app.dataset.app);return}if(e.target.closest('[data-back]')){goHome();return}const sw=e.target.closest('[data-switch]');if(sw){sw.classList.toggle('on');return}const action=e.target.closest('[data-action]');if(action){toast(action.dataset.action);return}if(e.target.id==='sendMsg'){const input=$('#msgInput');if(input&&input.value.trim()){toast('Wiadomość wysłana');input.value=''}else toast('Napisz wiadomość');return}if(e.target.id==='reload'){toast('Strona odświeżona');return}const tile=e.target.closest('[data-toggle]');if(tile){tile.classList.toggle('active');toast(tile.dataset.toggle+(tile.classList.contains('active')?' włączono':' wyłączono'));return}});
+  $('#statusBar').addEventListener('click',()=>{unlock();control.classList.add('open')});$('#closeControl').addEventListener('click',()=>control.classList.remove('open'));$('#homeIndicator').addEventListener('click',goHome);$('#lockScreen').addEventListener('click',e=>{if(e.target.closest('#flashlight')){toast('Latarka włączona');unlock();return}if(e.target.closest('#lockCamera')){openCamera();return}unlock()});$('#cameraClose').addEventListener('click',goHome);$('#shutter').addEventListener('click',()=>toast('Zdjęcie zapisane'));
+  let touchStart=null;$('#screen').addEventListener('touchstart',e=>{touchStart={y:e.touches[0].clientY,x:e.touches[0].clientX}},{passive:true});$('#screen').addEventListener('touchend',e=>{if(!touchStart)return;const dy=e.changedTouches[0].clientY-touchStart.y;if(dy < -55){if(!opened)unlock();else if(appView.classList.contains('open')||camera.classList.contains('open'))goHome()}else if(dy>65&&touchStart.y<80){unlock();control.classList.add('open')}touchStart=null},{passive:true});
+  updateTime();setInterval(updateTime,1000);
+</script>
 </body>
 </html>
